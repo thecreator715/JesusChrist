@@ -8,7 +8,7 @@ import {
 export const BOOKING_EMAIL = 'JESUSCHRISTOFATLANTIS@GMAIL.COM';
 export const FEE_DIGITAL = 5000;
 export const FEE_IN_PERSON = 10000;
-export const FEE_COACHING = 100;
+export const FEE_COACHING = 1000;
 const money = (n: number) => '$' + n.toLocaleString('en-US');
 const goTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
@@ -88,7 +88,7 @@ const FAQ = [
   { q: 'How do I book?', a: 'Fill out the inquiry form below. It opens your email app with everything filled in, addressed to JESUSCHRISTOFATLANTIS@GMAIL.COM. Availability and final details are confirmed by email.' },
   { q: 'What are the fees?', a: 'Digital engagements are $5,000 and in-person engagements are $10,000.' },
   { q: 'We are a small group or a smaller event. Is there flexibility?', a: 'Yes. The listed fees are for conferences and larger events. For smaller groups, classrooms and individuals, pricing is flexible. Send an inquiry and we will work something out.' },
-  { q: 'How does coaching work?', a: 'Coaching is $100 a month and includes two one-hour sessions to work on your goals and find where you can improve, using the systems and knowledge I provide. It suits business owners, teachers, leaders and individuals. Pricing can be adjusted, so just inquire.' },
+  { q: 'How does coaching work?', a: 'Coaching is $1,000 a month and includes two one-hour sessions to work on your goals and find where you can improve, using the systems and knowledge I provide. It suits business owners, teachers, leaders and individuals. Pricing can be adjusted, so just inquire.' },
   { q: 'Where does the money go?', a: 'Speaking booking proceeds go toward speaking fees and donations to UNIONCOIN, a charity that feeds individuals through a digital trust fund. Exact allocation is confirmed by email.' },
   { q: 'Is the content safe for my audience?', a: 'The story is told from a survivor\'s perspective and covers kidnapping, human trafficking, betrayal and violence. It is about survival and strength, not graphic detail. Please plan with your audience in mind, and mention any guidelines in your inquiry.' },
   { q: 'Can the talk be customized?', a: 'Yes. Choose a format in the form (keynote, fireside, workshop or leadership talk) and tell me about your audience and goals.' },
@@ -159,7 +159,7 @@ export const Speaker: React.FC = () => {
   const subject = coaching ? `Coaching Inquiry: ${name.trim() || 'New inquiry'}` : `Speaking Booking Inquiry: ${org.trim() || name.trim() || 'New inquiry'} (${format === 'digital' ? 'Digital' : 'In person'})`;
   const body = useMemo(() => ([
     'Hello,', '',
-    coaching ? 'I would like to inquire about your coaching ($100/month, two 1-hour sessions).' : 'I would like to inquire about booking you as a speaker.', '',
+    coaching ? 'I would like to inquire about your coaching ($1,000/month, two 1-hour sessions).' : 'I would like to inquire about booking you as a speaker.', '',
     `Name: ${name.trim()}`,
     `Email: ${email.trim()}`,
     phone.trim() ? `Phone: ${phone.trim()}` : null,
@@ -219,7 +219,7 @@ export const Speaker: React.FC = () => {
             {[['Digital', money(FEE_DIGITAL)], ['In Person', money(FEE_IN_PERSON)]].map(([t, p]) => (
               <span key={t} className="px-4 py-2 rounded-full bg-black/40 border border-gold-500/25 font-sans font-bold uppercase text-[9px] tracking-[0.2em] text-gold-300">{t} · {p}</span>
             ))}
-            <span className="px-4 py-2 rounded-full bg-black/40 border border-gold-500/25 font-sans font-bold uppercase text-[9px] tracking-[0.2em] text-gold-300">Coaching · $100/mo</span>
+            <span className="px-4 py-2 rounded-full bg-black/40 border border-gold-500/25 font-sans font-bold uppercase text-[9px] tracking-[0.2em] text-gold-300">Coaching · $1,000/mo</span>
             <span className="px-4 py-2 rounded-full bg-black/40 border border-gold-500/25 font-sans font-bold uppercase text-[9px] tracking-[0.2em] text-gold-300">Funds UNIONCOIN</span>
           </div>
         </div>
@@ -278,7 +278,7 @@ export const Speaker: React.FC = () => {
       {/* FORGE */}
       <section className="px-5 md:px-12 max-w-5xl mx-auto mt-16 md:mt-28">
         <Eyebrow kicker="The Strength Forge" title="What They Took, What It Forged" sub="Tap a card. Everything taken became something stronger." />
-        <div className="grid sm:grid-cols-2 gap-4 md:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
           {FORGE.map((f, i) => (
             <Reveal key={f.took} delay={i * 70} className={i === FORGE.length - 1 && FORGE.length % 2 ? 'sm:col-span-2' : ''}>
               <button type="button" onClick={() => setFlipped(s => ({ ...s, [i]: !s[i] }))}
@@ -395,7 +395,7 @@ export const Speaker: React.FC = () => {
       {/* TALK FORMATS */}
       <section className="px-5 md:px-12 max-w-5xl mx-auto mt-16 md:mt-28">
         <Eyebrow kicker="Talk Formats" title="Choose Your Experience" />
-        <div className="grid sm:grid-cols-2 gap-4 md:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
           {TALKS.map((t, i) => (
             <Reveal key={t.id} delay={i * 70}>
               <button type="button" onClick={() => { setTalk(t.id); goTo('book-speaker'); }}
@@ -417,7 +417,7 @@ export const Speaker: React.FC = () => {
       {/* FEES */}
       <section className="px-5 md:px-12 max-w-4xl mx-auto mt-16 md:mt-28">
         <Eyebrow kicker="Speaking Fees" title="Bring It To Your Stage" />
-        <div className="grid sm:grid-cols-2 gap-4 md:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
           {([
             { f: 'digital' as Format, icon: VideoCameraIcon, title: 'Digital', price: FEE_DIGITAL, blurb: 'A live virtual keynote for your event, summit, congregation or classroom, anywhere in the world.' },
             { f: 'in-person' as Format, icon: MapPinIcon, title: 'In Person', price: FEE_IN_PERSON, blurb: 'Face to face on your stage. The full, unfiltered experience of the story in the room.' },
@@ -442,14 +442,14 @@ export const Speaker: React.FC = () => {
         <Reveal>
           <div className="relative overflow-hidden rounded-[32px] md:rounded-[44px] border border-gold-500/40 p-6 md:p-12 shadow-2xl" style={{ background: 'linear-gradient(150deg,#3b2a0a 0%,#150f08 55%,#0b0910 100%)' }}>
             <div className="absolute -left-10 -bottom-10 w-56 h-56 rounded-full blur-3xl opacity-25" style={{ background: 'radial-gradient(circle,#f59e0b,transparent 70%)' }} />
-            <div className="relative grid md:grid-cols-5 gap-8 items-center">
-              <div className="md:col-span-2 text-center md:text-left">
+            <div className="relative grid grid-cols-1 md:grid-cols-5 gap-8 items-center">
+              <div className="md:col-span-2 text-center md:text-left min-w-0">
                 <p className="font-sans font-bold uppercase text-[10px] tracking-[0.3em] text-gold-500/80">1-on-1 Coaching</p>
-                <p className="font-display font-bold text-6xl md:text-7xl text-transparent bg-clip-text mt-2" style={{ backgroundImage: 'linear-gradient(180deg,#fff7d6,#f59e0b)' }}>$100</p>
+                <p className="font-display font-bold text-6xl md:text-7xl text-transparent bg-clip-text mt-2" style={{ backgroundImage: 'linear-gradient(180deg,#fff7d6,#f59e0b)' }}>$1,000</p>
                 <p className="font-sans font-bold uppercase text-[10px] tracking-[0.25em] text-gold-300 mt-1">per month</p>
                 <p className="font-serif italic text-stone-300 mt-3 text-[16px]">2 sessions · 1 hour each</p>
               </div>
-              <div className="md:col-span-3 space-y-4">
+              <div className="md:col-span-3 space-y-4 min-w-0">
                 <p className="font-serif text-[17px] md:text-xl leading-relaxed text-stone-200">True coaching and motivation, one on one. Two full one-hour sessions every month to work on your goals and find where you can improve, using the systems and knowledge I provide.</p>
                 <ul className="space-y-2.5">
                   {['Business owners and professionals sharpening their goals', 'Teachers and leaders preparing to speak to students or teams', 'Individuals who want real accountability and a way through hard times', 'Small groups welcome. Pricing is flexible, just ask'].map(t => (
@@ -467,7 +467,7 @@ export const Speaker: React.FC = () => {
         <Reveal>
           <div className="mt-8">
             <p className="font-sans font-bold uppercase text-[9px] tracking-[0.35em] text-gold-500 text-center mb-5">How A Coaching Month Works</p>
-            <div className="grid md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {COACH_STEPS.map((c, i) => (
                 <div key={c.n} className="rounded-[26px] border border-gold-500/25 p-6" style={{ background: 'linear-gradient(145deg,#1d1409,#0b0910 75%)' }}>
                   <span className="inline-block px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 font-sans font-bold uppercase text-[8px] tracking-[0.2em] text-gold-400">{c.n}</span>
@@ -540,7 +540,7 @@ export const Speaker: React.FC = () => {
           </div>
           <div className="space-y-5">
             <div className="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-black/40 border border-white/10">
-              {([['digital', 'Digital', '$5,000'], ['in-person', 'In Person', '$10,000'], ['coaching', 'Coaching', '$100/mo']] as [Format, string, string][]).map(([f, t, p]) => (
+              {([['digital', 'Digital', '$5,000'], ['in-person', 'In Person', '$10,000'], ['coaching', 'Coaching', '$1,000/mo']] as [Format, string, string][]).map(([f, t, p]) => (
                 <button key={f} type="button" onClick={() => setFormat(f)}
                   className={`py-3 px-1 rounded-xl font-sans font-bold uppercase text-[9px] tracking-[0.12em] leading-tight transition ${format === f ? 'text-stone-950 shadow-lg' : 'text-stone-400'}`}
                   style={format === f ? { background: 'linear-gradient(135deg,#fde68a,#f59e0b)' } : undefined}>
@@ -554,7 +554,7 @@ export const Speaker: React.FC = () => {
                 {TALKS.map(t => <option key={t.id} value={t.id} className="text-black">{t.id} ({t.len})</option>)}
               </select>
             </div>}
-            {coaching && <p className="font-serif italic text-gold-200 text-[15px] leading-relaxed rounded-2xl border border-gold-500/25 bg-gold-500/5 p-4" style={{ color: '#fde68a' }}>Coaching is $100 a month for two 1-hour sessions. Price is flexible for individuals and small groups, so tell me what works for you.</p>}
+            {coaching && <p className="font-serif italic text-gold-200 text-[15px] leading-relaxed rounded-2xl border border-gold-500/25 bg-gold-500/5 p-4" style={{ color: '#fde68a' }}>Coaching is $1,000 a month for two 1-hour sessions. Price is flexible for individuals and small groups, so tell me what works for you.</p>}
             <div className="grid sm:grid-cols-2 gap-5">
               <div>
                 <label className={label}>Your name *</label>

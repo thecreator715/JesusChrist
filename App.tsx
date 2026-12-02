@@ -349,7 +349,7 @@ const App: React.FC = () => {
         </div>
       </aside>
 
-      <main className="flex-1 min-h-screen relative overflow-y-auto bg-stone-50 dark:bg-stone-950 flex flex-col md:pl-80">
+      <main className="flex-1 min-w-0 min-h-screen relative overflow-y-auto bg-stone-50 dark:bg-stone-950 flex flex-col md:pl-80">
         <header className="sticky top-0 z-40 flex items-center justify-between p-4 md:hidden bg-stone-50/90 dark:bg-stone-950/90 backdrop-blur-xl border-b border-stone-200 dark:border-stone-800">
           <button onClick={() => setIsSidebarOpen(true)} className="p-2 text-stone-600 dark:text-stone-300"><Bars3Icon className="w-7 h-7" /></button>
           <div className="text-center">
@@ -364,7 +364,7 @@ const App: React.FC = () => {
             Preview site. <a href={ARTIFACT_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Open the full app</a> for prayers, membership and full books.
           </div>
         )}
-        <div className="relative flex-1">
+        <div className="relative flex-1 min-w-0">
           {renderContent()}
         </div>
 
