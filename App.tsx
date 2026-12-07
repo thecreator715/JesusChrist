@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect, useRef } from 'react';
+import { AdminPage } from './components/AdminPage';
 import { generatePrayer } from './services/geminiService';
 import { Prayer, GeneratedPrayerResponse } from './types';
 import { Logo } from './components/Logo';
@@ -30,7 +31,7 @@ import {
   StarIcon, MusicalNoteIcon, UserGroupIcon, ScaleIcon, MicrophoneIcon
 } from '@heroicons/react/24/outline';
 
-type Tab = 'home' | 'builder' | 'meditate' | 'atlantis-ai' | 'the-collective' | 'earth-angel' | 'high-priest' | 'about-jesus' | 'about-atlantis' | 'chakras' | 'bible-study' | 'donate' | 'exorcist' | 'bradley-act' | 'book-club' | 'speaker';
+type Tab = 'home' | 'builder' | 'meditate' | 'atlantis-ai' | 'the-collective' | 'earth-angel' | 'high-priest' | 'about-jesus' | 'about-atlantis' | 'chakras' | 'bible-study' | 'donate' | 'exorcist' | 'bradley-act' | 'book-club' | 'speaker' | 'admin';
 
 const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<Tab>('home');
@@ -144,6 +145,19 @@ const App: React.FC = () => {
     playTone(chakra.hz);
   };
 
+  const taps = useRef<number[]>([]);
+  const secretTap = () => {
+    const now = Date.now();
+    taps.current = [...taps.current.filter(x => now - x < 2000), now];
+    if (taps.current.length >= 5) { taps.current = []; setActiveTab('admin'); setIsSidebarOpen(false); }
+  };
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => { if (e.altKey && e.shiftKey && e.code === 'KeyA') setActiveTab('admin'); };
+    const hash = () => { if (location.hash === '#admin') setActiveTab('admin'); };
+    hash();
+    window.addEventListener('keydown', key); window.addEventListener('hashchange', hash);
+    return () => { window.removeEventListener('keydown', key); window.removeEventListener('hashchange', hash); };
+  }, []);
   const isFreePrayer = club.isOwner || club.canEdit;
   const runGenerate = async () => {
     setLoading(true);
@@ -246,6 +260,8 @@ const App: React.FC = () => {
         return <Meditate />;
       case 'atlantis-ai':
         return <AtlantisAI />;
+      case 'admin':
+        return <AdminPage club={club} onExit={() => setActiveTab('home')} />;
       case 'book-club':
         return <BookClub club={club} onReadBook={handleOpenBook} />;
       case 'the-collective':
@@ -320,7 +336,7 @@ const App: React.FC = () => {
 
       <aside className={`fixed inset-y-0 left-0 z-50 w-72 sm:w-80 bg-white dark:bg-stone-900 border-r border-stone-200 dark:border-stone-800 transition-transform md:translate-x-0 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} flex flex-col shadow-2xl`}>
         <div className="p-8 md:p-10 border-b border-stone-100 dark:border-stone-800 flex flex-col items-center gap-4 text-center">
-          <Logo />
+          <div onClick={secretTap} className="select-none"><Logo /></div>
           <div className="space-y-1">
             <h2 className="font-display font-bold text-xl md:text-2xl text-stone-900 dark:text-stone-100 tracking-tighter uppercase leading-tight">Jesus Christ</h2>
             <h2 className="font-display font-bold text-[9px] md:text-[10px] text-gold-500 tracking-[0.4em] uppercase opacity-80">Of Atlantis</h2>
@@ -352,7 +368,7 @@ const App: React.FC = () => {
       <main className="flex-1 min-w-0 min-h-screen relative overflow-y-auto bg-stone-50 dark:bg-stone-950 flex flex-col md:pl-80">
         <header className="sticky top-0 z-40 flex items-center justify-between p-4 md:hidden bg-stone-50/90 dark:bg-stone-950/90 backdrop-blur-xl border-b border-stone-200 dark:border-stone-800">
           <button onClick={() => setIsSidebarOpen(true)} className="p-2 text-stone-600 dark:text-stone-300"><Bars3Icon className="w-7 h-7" /></button>
-          <div className="text-center">
+          <div className="text-center select-none" onClick={secretTap}>
             <h1 className="font-display text-[10px] font-bold uppercase tracking-[0.3em] text-stone-900 dark:text-stone-100">Jesus Christ</h1>
             <p className="font-display text-[7px] font-bold uppercase tracking-[0.5em] text-gold-500">Of Atlantis</p>
           </div>
